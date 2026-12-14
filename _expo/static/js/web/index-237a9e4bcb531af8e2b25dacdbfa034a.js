@@ -222,13 +222,34 @@ exports.default = App;
 const jsx_runtime_1 = r(d[15]);
 const theme_1 = r(d[0]);
 const react_1 = __importStar(r(d[1]));
-const react_native_1 = ({Modal:(function(x){return x.default ?? x})(r(d[2])),Pressable:(function(x){return x.default ?? x})(r(d[3])),ScrollView:(function(x){return x.default ?? x})(r(d[4])),StatusBar:(function(x){return x.default ?? x})(r(d[5])),StyleSheet:(function(x){return x.default ?? x})(r(d[6])),Text:(function(x){return x.default ?? x})(r(d[7])),View:(function(x){return x.default ?? x})(r(d[8]))});
+const react_native_1 = ({AccessibilityInfo:{isReduceMotionEnabled:()=>Promise.resolve(typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches)},Modal:(function(x){return x.default ?? x})(r(d[2])),Pressable:(function(x){return x.default ?? x})(r(d[3])),ScrollView:(function(x){return x.default ?? x})(r(d[4])),StatusBar:(function(x){return x.default ?? x})(r(d[5])),StyleSheet:(function(x){return x.default ?? x})(r(d[6])),Text:(function(x){return x.default ?? x})(r(d[7])),View:(function(x){return x.default ?? x})(r(d[8]))});
 const react_native_safe_area_context_1 = r(d[9]);
 const MapFrame_1 = __importDefault(r(d[10]));
 const RequestPanel_1 = r(d[11]);
 const requests_1 = r(d[12]);
 const demo_1 = r(d[13]);
 const domain_1 = r(d[14]);
+function SkateFlip() {
+    const [progress, setProgress] = (0, react_1.useState)(0);
+    (0, react_1.useEffect)(() => {
+        let active = true, frame, start;
+        const tick = (now) => {
+            start ?? (start = now);
+            const elapsed = Math.min((now - start) / theme_1.SKATE_FLIP_MS, 1);
+            setProgress(elapsed);
+            if (elapsed < 1)
+                frame = requestAnimationFrame(tick);
+        };
+        void react_native_1.AccessibilityInfo.isReduceMotionEnabled().then(reduce => {
+            if (active && !reduce)
+                frame = requestAnimationFrame(tick);
+        }).catch(() => { });
+        return () => { active = false; if (frame !== undefined)
+            cancelAnimationFrame(frame); };
+    }, []);
+    const { lift, spin, flip } = (0, theme_1.skateFlipFrame)(progress);
+    return (0, jsx_runtime_1.jsx)(react_native_1.View, { pointerEvents: "none", accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants", style: s.skateSpace, testID: "skate-flip", children: (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: { transform: [{ perspective: 100 }, { translateY: lift }, { rotateZ: spin + 'deg' }, { rotateX: flip + 'deg' }] }, children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.deck }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.wheels, children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.wheel }), (0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.wheel })] })] }) });
+}
 function Home() {
     const [demo] = (0, react_1.useState)(() => (0, demo_1.createDemo)(new Date()));
     const [likes, setLikes] = (0, react_1.useState)(demo.likes);
@@ -260,7 +281,7 @@ function Home() {
                     setLocation(undefined);
                     setFeedback('Solicitação salva neste dispositivo.');
                     return '';
-                } }) : null, review ? (0, jsx_runtime_1.jsx)(RequestPanel_1.RequestReview, { items: requests, cityLabel: id => demo_1.cities.find(c => c.id === id)?.name ?? id, close: () => setReview(false), onDecision: (id, status) => updateRequests((0, requests_1.decide)(requests, id, status)) }) : null, (0, jsx_runtime_1.jsx)(react_native_1.Modal, { visible: !!spot, transparent: true, animationType: "fade", onRequestClose: close, children: (0, jsx_runtime_1.jsx)(react_native_safe_area_context_1.SafeAreaView, { edges: ['top', 'bottom', 'left', 'right'], style: s.scrim, children: (0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.panel, children: (0, jsx_runtime_1.jsxs)(react_native_1.ScrollView, { contentContainerStyle: s.panelBody, children: [(0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.header, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [s.section, s.grow], children: spot?.name }), (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", onPress: close, style: s.chip, children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.light, children: "Fechar" }) })] }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: spot?.description }), leader && playing ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.accent, children: [leader.weeklyLikes > 0 ? 'DESTAQUE DA SEMANA' : 'VÍDEO MAIS RECENTE', " \u00B7 ", leader.title] }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.player, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.light, children: playing.title }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Player ilustrativo \u00B7 sem arquivo de v\u00EDdeo" })] }), (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", accessibilityState: { selected: liked }, style: s.chip, onPress: () => { setClipId(playing.id); setLikes(list => (0, domain_1.toggleLike)(list, 'demo', playing.id, new Date())); }, children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: [liked ? 'Remover curtida' : 'Curtir', " \u00B7 ", playing.weeklyLikes, " na semana"] }) }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.section, children: "V\u00EDdeos do pico" }), ranked.map((clip, i) => (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", accessibilityState: { selected: clip.id === playing.id }, onPress: () => setClipId(clip.id), style: s.card, children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: [i + 1, ". ", clip.title, " \u00B7 ", clip.weeklyLikes, " na semana"] }) }, clip.id))] }) : (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Ainda n\u00E3o h\u00E1 v\u00EDdeos neste pico." })] }) }) }) })] });
+                } }) : null, review ? (0, jsx_runtime_1.jsx)(RequestPanel_1.RequestReview, { items: requests, cityLabel: id => demo_1.cities.find(c => c.id === id)?.name ?? id, close: () => setReview(false), onDecision: (id, status) => updateRequests((0, requests_1.decide)(requests, id, status)) }) : null, (0, jsx_runtime_1.jsx)(react_native_1.Modal, { visible: !!spot, transparent: true, animationType: "fade", onRequestClose: close, children: (0, jsx_runtime_1.jsx)(react_native_safe_area_context_1.SafeAreaView, { edges: ['top', 'bottom', 'left', 'right'], style: s.scrim, children: (0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.panel, children: (0, jsx_runtime_1.jsxs)(react_native_1.ScrollView, { contentContainerStyle: s.panelBody, children: [(0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.header, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [s.section, s.grow], children: spot?.name }), spot ? (0, jsx_runtime_1.jsx)(SkateFlip, {}, spot.id) : null, (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", onPress: close, style: s.chip, children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.light, children: "Fechar" }) })] }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: spot?.description }), leader && playing ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.accent, children: [leader.weeklyLikes > 0 ? 'DESTAQUE DA SEMANA' : 'VÍDEO MAIS RECENTE', " \u00B7 ", leader.title] }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.player, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.light, children: playing.title }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Player ilustrativo \u00B7 sem arquivo de v\u00EDdeo" })] }), (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", accessibilityState: { selected: liked }, style: s.chip, onPress: () => { setClipId(playing.id); setLikes(list => (0, domain_1.toggleLike)(list, 'demo', playing.id, new Date())); }, children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: [liked ? 'Remover curtida' : 'Curtir', " \u00B7 ", playing.weeklyLikes, " na semana"] }) }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.section, children: "V\u00EDdeos do pico" }), ranked.map((clip, i) => (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", accessibilityState: { selected: clip.id === playing.id }, onPress: () => setClipId(clip.id), style: s.card, children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: [i + 1, ". ", clip.title, " \u00B7 ", clip.weeklyLikes, " na semana"] }) }, clip.id))] }) : (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Ainda n\u00E3o h\u00E1 v\u00EDdeos neste pico." })] }) }) }) })] });
 }
 function App() { return (0, jsx_runtime_1.jsx)(react_native_safe_area_context_1.SafeAreaProvider, { children: (0, jsx_runtime_1.jsx)(Home, {}) }); }
 const s = react_native_1.StyleSheet.create({
@@ -272,10 +293,35 @@ const s = react_native_1.StyleSheet.create({
     card: { backgroundColor: theme_1.theme.surface, padding: 14, borderRadius: 12 }, scrim: { flex: 1, backgroundColor: theme_1.theme.scrim, justifyContent: 'center', paddingHorizontal: 12 },
     panel: { backgroundColor: theme_1.theme.panel, maxHeight: '90%', width: '100%', maxWidth: 760, alignSelf: 'center', borderRadius: 22, overflow: 'hidden' },
     panelBody: { padding: 20, gap: 12 }, header: { flexDirection: 'row', alignItems: 'center', gap: 10 }, grow: { flex: 1 },
+    skateSpace: { width: 44, height: 42, justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 6 },
+    deck: { width: 30, height: 6, borderRadius: 4, backgroundColor: theme_1.theme.accent },
+    wheels: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 5 },
+    wheel: { width: 5, height: 5, borderRadius: 3, backgroundColor: theme_1.theme.text },
     player: { backgroundColor: theme_1.theme.surface, minHeight: 150, borderRadius: 14, justifyContent: 'center', alignItems: 'center', gap: 6 }
 });
 },136,[137,36,138,173,180,187,44,188,150,189,195,200,203,204,205,198]);
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"theme",{enumerable:!0,get:function(){return t}});const t={background:"#000000",panel:"#432585",surface:"#4A3A6B",accent:"#FFD733",muted:"#FFF5A1",text:"#FFFFFF",danger:"#FFD3DB",scrim:"#000C"}},137,[]);
+__d(function(g,r,i,a,m,exports,d){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SKATE_FLIP_MS = exports.theme = void 0;
+exports.skateFlipFrame = skateFlipFrame;
+// Paleta do Picos (Arquivo Adobe Color enviado por Jorge).
+exports.theme = {
+    "background": "#000000",
+    "panel": "#432585",
+    "surface": "#4A3A6B",
+    "accent": "#FFD733",
+    "muted": "#FFF5A1",
+    "text": "#FFFFFF",
+    "danger": "#FFD3DB",
+    "scrim": "#000C"
+};
+exports.SKATE_FLIP_MS = 520;
+function skateFlipFrame(progress) {
+    const t = Math.max(0, Math.min(1, progress));
+    const turn = 360 * (t * t * (3 - 2 * t));
+    return { lift: t === 0 || t === 1 ? 0 : -15 * Math.sin(Math.PI * t), spin: turn, flip: turn };
+}
+},137,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return _}});var t=e(r(_d[0])),n=e(r(_d[1])),u=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){var u=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,u.get?u:{enumerable:!0,get:function(){return e[n]}})}),t.default=e,t})(r(_d[2])),o=e(r(_d[3])),l=e(r(_d[4])),s=e(r(_d[5])),f=e(r(_d[6])),c=["animationType","children","onDismiss","onRequestClose","onShow","transparent","visible"],d=0,v=[],p={};function b(){if(0!==v.length){var e=v[v.length-1];v.forEach(t=>{t in p&&p[t](t===e)})}}function h(e){e in p&&(p[e](!1),delete p[e]);var t=v.indexOf(e);-1!==t&&(v.splice(t,1),b())}function y(e,t){h(e),v.push(e),p[e]=t,b()}var _=u.forwardRef((e,v)=>{var p=e.animationType,b=e.children,_=e.onDismiss,E=e.onRequestClose,O=e.onShow,j=e.transparent,w=e.visible,C=void 0===w||w,D=(0,n.default)(e,c),M=u.useMemo(()=>d++,[]),P=u.useState(!1),R=P[0],S=P[1],k=u.useCallback(()=>{h(M),_&&_()},[M,_]),q=u.useCallback(()=>{y(M,S),O&&O()},[M,O]);return u.useEffect(()=>()=>h(M),[M]),u.createElement(o.default,null,u.createElement(l.default,{animationType:p,onDismiss:k,onShow:q,visible:C},u.createElement(f.default,{active:R},u.createElement(s.default,(0,t.default)({},D,{active:R,onRequestClose:E,ref:v,transparent:j}),b))))})},138,[29,45,36,139,140,149,172]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return d}});var e,t=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){var u=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,u.get?u:{enumerable:!0,get:function(){return e[n]}})}),t.default=e,t})(r(_d[0])),n=r(_d[1]),u=r(_d[2]),c=(e=u)&&e.__esModule?e:{default:e};var d=function(e){var u=e.children,d=t.useRef(null);if(c.default&&!d.current){var o=document.createElement('div');o&&document.body&&(document.body.appendChild(o),d.current=o)}return t.useEffect(()=>{if(c.default)return()=>{document.body&&d.current&&(document.body.removeChild(d.current),d.current=null)}},[]),d.current&&c.default?(0,n.createPortal)(u,d.current):null}},139,[36,38,41]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return y}});var n=(function(e){if(e&&e.__esModule)return e;var n={};return e&&Object.keys(e).forEach(function(t){var o=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(n,t,o.get?o:{enumerable:!0,get:function(){return e[t]}})}),n.default=e,n})(r(_d[0])),t=e(r(_d[1])),o=e(r(_d[2]));function u(e,n){return'slide'===e?n?s:f:'fade'===e?n?d:l:n?c.container:c.hidden}var c=t.default.create({container:{position:'fixed',top:0,right:0,bottom:0,left:0,zIndex:9999},animatedIn:{animationDuration:"250ms",animationTimingFunction:'cubic-bezier(0.215, 0.61, 0.355, 1)'},animatedOut:{pointerEvents:'none',animationDuration:"250ms",animationTimingFunction:'cubic-bezier(0.47, 0, 0.745, 0.715)'},fadeIn:{opacity:1,animationKeyframes:{'0%':{opacity:0},'100%':{opacity:1}}},fadeOut:{opacity:0,animationKeyframes:{'0%':{opacity:1},'100%':{opacity:0}}},slideIn:{transform:'translateY(0%)',animationKeyframes:{'0%':{transform:'translateY(100%)'},'100%':{transform:'translateY(0%)'}}},slideOut:{transform:'translateY(100%)',animationKeyframes:{'0%':{transform:'translateY(0%)'},'100%':{transform:'translateY(100%)'}}},hidden:{opacity:0}}),s=[c.container,c.animatedIn,c.slideIn],f=[c.container,c.animatedOut,c.slideOut],d=[c.container,c.animatedIn,c.fadeIn],l=[c.container,c.animatedOut,c.fadeOut],y=function(e){var t=e.animationType,s=e.children,f=e.onDismiss,d=e.onShow,l=e.visible,y=n.useState(!1),p=y[0],b=y[1],O=n.useRef(!1),v=n.useRef(!1),h=t&&'none'!==t,I=n.useCallback(e=>{e&&e.currentTarget!==e.target||(l?d&&d():b(!1))},[d,l]);return n.useEffect(()=>{v.current&&!p&&f&&f(),v.current=p},[p,f]),n.useEffect(()=>{l&&b(!0),l===O.current||h||I(),O.current=l},[h,l,I]),p||l?(0,o.default)('div',{style:p?u(t,l):c.hidden,onAnimationEnd:I,children:s}):null}},140,[36,44,141]);
@@ -404,7 +450,7 @@ function mapDocument(cityId, spots, canSuggest = false) {
     const data = JSON.stringify((0, mapWorld_1.mapPayload)(cityId, spots)).replace(/</g, '\\u003c');
     return `<!doctype html><html lang="pt-BR"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com 'unsafe-inline'; style-src https://unpkg.com 'unsafe-inline'; img-src https://tiles.openfreemap.org https://tiles.maps.eox.at data: blob:; connect-src https://tiles.openfreemap.org https://tiles.maps.eox.at; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com 'unsafe-inline'; style-src https://unpkg.com 'unsafe-inline'; img-src https://tiles.openfreemap.org data: blob:; connect-src https://tiles.openfreemap.org; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css" integrity="sha256-Ha6JJe5ZBuRC8P1wKN3tKIQ4G5rNengOUnACXgn8fF4=" crossorigin="anonymous">
   <style>
     html,body,#map{height:100%;margin:0;background:${theme_1.theme.background};font:14px system-ui,sans-serif}
@@ -418,26 +464,37 @@ function mapDocument(cityId, spots, canSuggest = false) {
     button:focus-visible{outline:2px solid ${theme_1.theme.accent};outline-offset:2px}
     #suggest[disabled]{opacity:.55;cursor:default}
     .target{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;color:${theme_1.theme.background};font-size:24px;text-shadow:0 0 3px white}
-    .picos-pin{width:34px;height:34px;display:grid;place-items:center;background:${theme_1.theme.accent};color:${theme_1.theme.background};border:2px solid ${theme_1.theme.background};border-radius:50%;font-weight:800;box-sizing:border-box;box-shadow:0 1px 4px #0006;cursor:pointer}
-    #status{position:absolute;top:58px;left:10px;max-width:75%;z-index:10;background:${theme_1.theme.panel};color:${theme_1.theme.text};border-radius:7px;padding:7px 10px;pointer-events:none}
+    .picos-pin{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:0;padding:0;border-radius:50%;cursor:pointer}
+    .picos-pin::before{content:'';width:20px;height:20px;box-sizing:border-box;background:${theme_1.theme.accent};border:2px solid ${theme_1.theme.background};border-radius:50%;box-shadow:0 1px 4px #0008;pointer-events:none}
+    #map-loading{position:absolute;top:58px;left:10px;max-width:75%;z-index:10;background:${theme_1.theme.panel};color:${theme_1.theme.text};border-radius:7px;padding:7px 10px;pointer-events:none}
+    [hidden]{display:none!important}
+    .skate-loading{display:flex;align-items:center;gap:10px}
+    .skate-hop{display:inline-grid;place-items:center;width:40px;height:30px;perspective:120px;animation:picos-hop 850ms ease-in-out infinite}
+    .skate-board{display:block;position:relative;width:27px;height:7px;background:#FFD733;border-radius:12px;box-shadow:0 1px 3px #0007;transform-style:preserve-3d;animation:picos-360 850ms ease-in-out infinite}
+    .skate-board::before,.skate-board::after{position:absolute;content:'';top:7px;width:5px;height:5px;border-radius:50%;background:#fff}
+    .skate-board::before{left:4px}.skate-board::after{right:4px}
+    @keyframes picos-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes picos-360{0%{transform:rotateZ(0deg) rotateX(0deg)}100%{transform:rotateZ(360deg) rotateX(360deg)}}
+    @media(prefers-reduced-motion:reduce){.skate-hop,.skate-board{animation:none}}
   </style></head><body>
   <div id="map" aria-label="Mapa interativo mundial"></div>
-  <div class="actions"><button id="city" disabled>Voltar à cidade</button><button id="world" disabled>Mundo</button><button id="basemap" type="button" aria-label="Visão de satélite" aria-pressed="true" disabled>Satélite</button></div>
+  <div class="actions"><button id="city" disabled>Voltar à cidade</button><button id="world" disabled>Mundo</button></div>
   ${canSuggest ? '<span class="target" aria-hidden="true">+</span><button id="suggest" disabled>Confirmar localização</button>' : ''}
-  <span id="status" role="status">Carregando o mapa.</span>
+  <div id="map-loading" class="skate-loading" role="status"><span id="map-skate" class="skate-hop" aria-hidden="true"><span class="skate-board"></span></span><span id="status">Carregando o mapa…</span></div>
   <script src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js" integrity="sha256-VYO6tYxE3T+h6noUzJ2iAtqHOsDUWrcu2xQoIIYW/XI=" crossorigin="anonymous"></script>
   <script>
     const data = ${data}, status = document.getElementById('status');
+    const loading = document.getElementById('map-loading');
     const unavailable = () => {
-      status.hidden = false;
+      loading.hidden = false;
+      document.getElementById('map-skate').hidden = true;
       status.textContent = 'Mapa indisponível. A lista de picos continua disponível.';
     };
     if (!window.maplibregl) unavailable();
     else try {
       const center = [data.center[1], data.center[0]];
-      const satelliteStyle = ${JSON.stringify(mapWorld_1.SATELLITE_STYLE)};
       const map = new maplibregl.Map({
-        container: 'map', style: satelliteStyle,
+        container: 'map', style: ${JSON.stringify(mapWorld_1.MAP_STYLE)},
         attributionControl: false,
         center, zoom: data.zoom - 1, minZoom: 1, maxZoom: 19,
         dragRotate: false, pitchWithRotate: false, touchPitch: false
@@ -445,41 +502,14 @@ function mapDocument(cityId, spots, canSuggest = false) {
       map.touchZoomRotate.disableRotation();
       map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-left');
       map.addControl(new maplibregl.AttributionControl({compact:false}), 'bottom-right');
-      const basemap = document.getElementById('basemap');
-      let mode = 'satellite', ready = false, timer;
-      const markReady = () => {
-        if (ready) return;
-        ready = true;
-        clearTimeout(timer);
-        status.hidden = true;
-      };
-      const waitForMap = () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          if (ready) return;
-          if (mode === 'satellite') switchMap('streets', 'Satélite indisponível. Carregando o mapa de ruas.');
-          else unavailable();
-        }, 10000);
-      };
-      const switchMap = (next, message) => {
-        mode = next;
-        ready = false;
-        basemap.textContent = mode === 'satellite' ? 'Satélite' : 'Ruas';
-        basemap.setAttribute('aria-pressed', String(mode === 'satellite'));
-        status.hidden = false;
-        status.textContent = message || 'Carregando o mapa.';
-        map.setStyle(mode === 'satellite' ? satelliteStyle : '${mapWorld_1.MAP_STYLE_URL}', {diff:false});
-        waitForMap();
-      };
+      let ready = false;
+      const deadline = setTimeout(() => { if (!ready) unavailable(); }, 10000);
       map.on('sourcedata', event => {
-        if (mode === 'satellite' && event.sourceId === 'satellite' && event.tile?.state === 'loaded') markReady();
+        if (ready || event.sourceId !== 'base' || event.tile?.state !== 'loaded') return;
+        ready = true;
+        clearTimeout(deadline);
+        loading.hidden = true;
       });
-      map.on('render', () => {
-        if (mode === 'streets' && !ready && map.isStyleLoaded() && map.queryRenderedFeatures().length > 0) markReady();
-      });
-      basemap.disabled = false;
-      basemap.onclick = () => switchMap(mode === 'satellite' ? 'streets' : 'satellite');
-      waitForMap();
       const send = message => {
         const payload = JSON.stringify(message);
         if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(payload);
@@ -514,21 +544,44 @@ function mapDocument(cityId, spots, canSuggest = false) {
 },196,[137,197]);
 __d(function(g,r,i,a,m,exports,d){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.cityCenters = exports.SATELLITE_STYLE = exports.SATELLITE_ATTRIBUTION_URL = exports.MAP_STYLE_URL = void 0;
+exports.cityCenters = exports.MAP_STYLE = exports.MAP_STYLE_URL = void 0;
 exports.mapPayload = mapPayload;
 exports.selectMessage = selectMessage;
 exports.locationMessage = locationMessage;
-exports.MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-exports.SATELLITE_ATTRIBUTION_URL = 'https://cloudless.eox.at/';
-exports.SATELLITE_STYLE = {
+exports.MAP_STYLE_URL = 'https://tiles.openfreemap.org/planet';
+exports.MAP_STYLE = {
     version: 8,
-    sources: {
-        satellite: {
-            type: 'raster', tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg'], tileSize: 256, maxzoom: 14,
-            attribution: '<a href="' + exports.SATELLITE_ATTRIBUTION_URL + '" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)',
-        },
-    },
-    layers: [{ id: 'satellite', type: 'raster', source: 'satellite' }],
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: { base: { type: 'vector', url: exports.MAP_STYLE_URL } },
+    layers: [
+        { id: 'ground', type: 'background', paint: { 'background-color': '#f4eee2' } },
+        { id: 'residential', type: 'fill', source: 'base', 'source-layer': 'landuse',
+            filter: ['match', ['get', 'class'], ['residential', 'suburb'], true, false],
+            paint: { 'fill-color': '#eae0d2' } },
+        { id: 'vegetation', type: 'fill', source: 'base', 'source-layer': 'landcover',
+            filter: ['match', ['get', 'class'], ['wood', 'grass'], true, false],
+            paint: { 'fill-color': '#c6ddae' } },
+        { id: 'parks', type: 'fill', source: 'base', 'source-layer': 'park', paint: { 'fill-color': '#b8d9a9' } },
+        { id: 'water', type: 'fill', source: 'base', 'source-layer': 'water', paint: { 'fill-color': '#87bfd6' } },
+        { id: 'rivers', type: 'line', source: 'base', 'source-layer': 'waterway',
+            paint: { 'line-color': '#87bfd6', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.4, 16, 2.5] } },
+        { id: 'local-streets', type: 'line', source: 'base', 'source-layer': 'transportation', minzoom: 10,
+            filter: ['match', ['get', 'class'], ['minor', 'service', 'tertiary', 'secondary'], true, false],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.35, 14, 1.8, 18, 6] } },
+        { id: 'main-streets', type: 'line', source: 'base', 'source-layer': 'transportation',
+            filter: ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], true, false],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#d89b64', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.4, 13, 1.4, 18, 5] } },
+        { id: 'street-names', type: 'symbol', source: 'base', 'source-layer': 'transportation_name', minzoom: 14,
+            filter: ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary'], true, false],
+            layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'symbol-placement': 'line' },
+            paint: { 'text-color': '#51483e', 'text-halo-color': '#ffffff', 'text-halo-width': 1 } },
+        { id: 'place-names', type: 'symbol', source: 'base', 'source-layer': 'place',
+            filter: ['match', ['get', 'class'], ['country', 'city', 'town', 'village'], true, false],
+            layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12 },
+            paint: { 'text-color': '#3b3833', 'text-halo-color': '#fff8ef', 'text-halo-width': 1.2 } },
+    ],
 };
 exports.cityCenters = {
     petrolina: [-9.3891, -40.5019],
@@ -626,7 +679,7 @@ exports.RequestReview = RequestReview;
 const jsx_runtime_1 = r(d[12]);
 const theme_1 = r(d[0]);
 const react_1 = __importStar(r(d[1]));
-const react_native_1 = ({Modal:(function(x){return x.default ?? x})(r(d[3])),Pressable:(function(x){return x.default ?? x})(r(d[5])),ScrollView:(function(x){return x.default ?? x})(r(d[6])),StyleSheet:(function(x){return x.default ?? x})(r(d[7])),Text:(function(x){return x.default ?? x})(r(d[8])),View:(function(x){return x.default ?? x})(r(d[10])),KeyboardAvoidingView:(function(x){return x.default ?? x})(r(d[2])),Platform:(function(x){return x.default ?? x})(r(d[4])),TextInput:(function(x){return x.default ?? x})(r(d[9]))});
+const react_native_1 = ({AccessibilityInfo:{isReduceMotionEnabled:()=>Promise.resolve(typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches)},Modal:(function(x){return x.default ?? x})(r(d[3])),Pressable:(function(x){return x.default ?? x})(r(d[5])),ScrollView:(function(x){return x.default ?? x})(r(d[6])),StyleSheet:(function(x){return x.default ?? x})(r(d[7])),Text:(function(x){return x.default ?? x})(r(d[8])),View:(function(x){return x.default ?? x})(r(d[10])),KeyboardAvoidingView:(function(x){return x.default ?? x})(r(d[2])),Platform:(function(x){return x.default ?? x})(r(d[4])),TextInput:(function(x){return x.default ?? x})(r(d[9]))});
 const react_native_safe_area_context_1 = r(d[11]);
 const labels = { pending: 'Pendente', approved: 'Aprovada', rejected: 'Recusada' };
 const coord = (p) => p.map(n => n.toFixed(5)).join(', ');

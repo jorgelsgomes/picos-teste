@@ -1,37 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>Picos</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-    </style>
-  <meta name="theme-color" content="#000000"><style>html,body{background:#000000}</style></head>
-
-  <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript>
-      Ative o JavaScript para abrir o teste do Picos.
-    </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="./_expo/static/js/web/index-f8cc17bd64e965ba2e9024f8438e5e63.js" defer></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="theme-color" content="#000000">
+<title>Picos</title>
+<style>
+html,body,#root{height:100%;margin:0;background:#000;color:#fff}
+body{overflow:hidden}
+#root{display:flex}
+.boot{margin:auto;font:600 14px system-ui,sans-serif}
+.skate-loading{display:flex;align-items:center;gap:10px}
+.skate-hop{display:inline-grid;place-items:center;width:40px;height:30px;perspective:120px;animation:picos-hop 850ms ease-in-out infinite}
+.skate-board{display:block;position:relative;width:27px;height:7px;background:#FFD733;border-radius:12px;box-shadow:0 1px 3px #0007;transform-style:preserve-3d;animation:picos-360 850ms ease-in-out infinite}
+.skate-board::before,.skate-board::after{position:absolute;content:'';top:7px;width:5px;height:5px;border-radius:50%;background:#fff}
+.skate-board::before{left:4px}.skate-board::after{right:4px}
+@keyframes picos-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes picos-360{0%{transform:rotateZ(0deg) rotateX(0deg)}100%{transform:rotateZ(360deg) rotateX(360deg)}}
+@media(prefers-reduced-motion:reduce){.skate-hop,.skate-board{animation:none}}
+</style>
+</head>
+<body>
+<noscript><style>.boot{display:none}</style>Ative o JavaScript para abrir o Picos.</noscript>
+<div id="root"><div class="boot skate-loading" role="status"><span class="skate-hop" aria-hidden="true"><span class="skate-board"></span></span><span>Carregando o Picos…</span></div></div>
+<script src="./_expo/static/js/web/index-237a9e4bcb531af8e2b25dacdbfa034a.js" defer></script>
 </body>
 </html>
