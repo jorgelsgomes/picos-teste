@@ -180,7 +180,101 @@ __d(function(g,r,i,a,m,_e,d){"use strict";Object.defineProperty(_e,'__esModule',
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return t}});class t{constructor(){this._registry={}}addListener(t,s,l){var u=n(this._registry,t),o={context:l,listener:s,remove(){u.delete(o)}};return u.add(o),o}emit(t){var n=this._registry[t];if(null!=n){for(var s=arguments.length,l=new Array(s>1?s-1:0),u=1;u<s;u++)l[u-1]=arguments[u];for(var o=0,c=[...n];o<c.length;o++){var v=c[o];v.listener.apply(v.context,l)}}}removeAllListeners(t){null==t?this._registry={}:delete this._registry[t]}listenerCount(t){var n=this._registry[t];return null==n?0:n.size}}function n(t,n){var s=t[n];return null==s&&(s=new Set,t[n]=s),s}},133,[]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return t}});var t={}},134,[]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.useEvent=function(u,s,c=null){const[o,f]=(0,t.useState)(c);return n(u,s,t=>f(t)),o},e.useEventListener=n;var t=r(d[0]);function n(n,u,s){const c=(0,t.useRef)(s);c.current=s,(0,t.useEffect)(()=>{const t=n.addListener(u,(...t)=>c.current(...t));return()=>t.remove()},[n,u,c])}},135,[36]);
-__d(function(g,_r,_i,a,m,_e,d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return v}});var t=_r(d[0]),i=_r(d[1]),l=e(_r(d[2])),s=e(_r(d[3])),n=e(_r(d[4])),o=e(_r(d[5])),r=e(_r(d[6])),c=e(_r(d[7])),u=e(_r(d[8])),h=_r(d[9]),f=e(_r(d[10])),y=_r(d[11]),p=_r(d[12]),x=_r(d[13]),j=_r(d[14]),b=_r(d[15]);function S(){const[e]=(0,i.useState)(()=>(0,x.createDemo)(new Date)),[t,r]=(0,i.useState)(e.likes),[S,v]=(0,i.useState)(x.cities[0]),[k,w]=(0,i.useState)(),[C,P]=(0,i.useState)(),[D,A]=(0,i.useState)(p.loadRequests),[I,O]=(0,i.useState)(),[E,W]=(0,i.useState)(!1),[q,L]=(0,i.useState)(''),M=e=>{(0,p.saveRequests)(e),A(e)},T=(0,i.useMemo)(()=>(0,j.spotsInCity)([...x.spots,...(0,p.approvedSpots)(D)],S.id),[S.id,D]),_=T.find(e=>e.id===k),V=_?(0,j.rankClips)(_.id,e.clips,t,new Date,S.timeZone):[],z=V.find(e=>e.id===C)??V[0],F=V[0],H=t.some(e=>'demo'===e.accountId&&e.clipId===z?.id),U=()=>{w(void 0),P(void 0)};return(0,b.jsxs)(h.SafeAreaView,{style:R.screen,children:[(0,b.jsx)(o.default,{barStyle:"light-content"}),(0,b.jsxs)(n.default,{contentContainerStyle:R.body,children:[(0,b.jsx)(c.default,{style:R.accent,children:"PICOS / PROT\xd3TIPO"}),(0,b.jsx)(c.default,{style:R.title,children:"Onde \xe9 o rol\xea?"}),(0,b.jsx)(c.default,{style:R.muted,children:"Escolha a cidade para explorar. Os locais abaixo s\xe3o fict\xedcios."}),(0,b.jsx)(u.default,{style:R.row,children:x.cities.map(e=>(0,b.jsx)(s.default,{accessibilityRole:"button",accessibilityState:{selected:S.id===e.id},onPress:()=>{U(),v(e)},style:[R.chip,S.id===e.id&&R.active],children:(0,b.jsxs)(c.default,{style:S.id===e.id?R.dark:R.light,children:[e.name," \xb7 ",e.state]})},e.id))}),(0,b.jsx)(f.default,{cityId:S.id,spots:T,onSpot:w,onSuggest:O},S.id),(0,b.jsx)(c.default,{style:R.muted,children:"Para sugerir um pico, mova o mapa at\xe9 o local ficar no centro."}),q?(0,b.jsx)(c.default,{style:R.accent,accessibilityLiveRegion:"polite",children:q}):null,(0,b.jsx)(s.default,{accessibilityRole:"button",style:R.chip,onPress:()=>W(!0),children:(0,b.jsxs)(c.default,{style:R.light,children:["Solicita\xe7\xf5es de teste (",D.filter(e=>'pending'===e.status).length," pendentes)"]})}),(0,b.jsxs)(c.default,{style:R.section,children:[T.length," ",1===T.length?'pico':'picos'," em ",S.name]}),T.length?T.map((e,t)=>(0,b.jsx)(s.default,{accessibilityRole:"button",onPress:()=>w(e.id),style:R.card,children:(0,b.jsxs)(c.default,{style:R.light,children:[t+1," \xb7 ",e.name,"  \u203a"]})},e.id)):(0,b.jsx)(c.default,{style:R.muted,children:"Ainda n\xe3o h\xe1 picos nesta cidade."})]}),I?(0,b.jsx)(y.RequestForm,{city:S.name,location:I,close:()=>O(void 0),submit:(e,t)=>{const i=globalThis.crypto?.randomUUID?.()??String(Date.now())+Math.random().toString(36),l=(0,p.createRequest)(i,S.id,e,t,I);return l?D.length>=500?'O limite de 500 solicita\xe7\xf5es desta demonstra\xe7\xe3o foi atingido.':(M([l,...D]),O(void 0),L('Solicita\xe7\xe3o registrada neste teste. Aguardando revis\xe3o.'),''):'Informe um nome de 3 a 80 caracteres e confirme o local.'}}):null,E?(0,b.jsx)(y.RequestReview,{items:D,cityLabel:e=>x.cities.find(t=>t.id===e)?.name??e,close:()=>W(!1),onDecision:(e,t)=>M((0,p.decide)(D,e,t))}):null,(0,b.jsx)(l.default,{visible:!!_,transparent:!0,animationType:"fade",onRequestClose:U,children:(0,b.jsx)(h.SafeAreaView,{edges:['top','bottom','left','right'],style:R.scrim,children:(0,b.jsx)(u.default,{style:R.panel,children:(0,b.jsxs)(n.default,{contentContainerStyle:R.panelBody,children:[(0,b.jsxs)(u.default,{style:R.header,children:[(0,b.jsx)(c.default,{style:[R.section,R.grow],children:_?.name}),(0,b.jsx)(s.default,{accessibilityRole:"button",onPress:U,style:R.chip,children:(0,b.jsx)(c.default,{style:R.light,children:"Fechar"})})]}),(0,b.jsx)(c.default,{style:R.muted,children:_?.description}),F&&z?(0,b.jsxs)(b.Fragment,{children:[(0,b.jsxs)(c.default,{style:R.accent,children:[F.weeklyLikes>0?'DESTAQUE DA SEMANA':'V\xcdDEO MAIS RECENTE'," \xb7 ",F.title]}),(0,b.jsxs)(u.default,{style:R.player,children:[(0,b.jsx)(c.default,{style:R.light,children:z.title}),(0,b.jsx)(c.default,{style:R.muted,children:"Player ilustrativo \xb7 sem arquivo de v\xeddeo"})]}),(0,b.jsx)(s.default,{accessibilityRole:"button",accessibilityState:{selected:H},style:R.chip,onPress:()=>{P(z.id),r(e=>(0,j.toggleLike)(e,'demo',z.id,new Date))},children:(0,b.jsxs)(c.default,{style:R.light,children:[H?'Remover curtida':'Curtir'," \xb7 ",z.weeklyLikes," na semana"]})}),(0,b.jsx)(c.default,{style:R.section,children:"V\xeddeos do pico"}),V.map((e,t)=>(0,b.jsx)(s.default,{accessibilityRole:"button",accessibilityState:{selected:e.id===z.id},onPress:()=>P(e.id),style:R.card,children:(0,b.jsxs)(c.default,{style:R.light,children:[t+1,". ",e.title," \xb7 ",e.weeklyLikes," na semana"]})},e.id))]}):(0,b.jsx)(c.default,{style:R.muted,children:"Ainda n\xe3o h\xe1 v\xeddeos neste pico."})]})})})})]})}function v(){return(0,b.jsx)(h.SafeAreaProvider,{children:(0,b.jsx)(S,{})})}const R=r.default.create({screen:{flex:1,backgroundColor:t.theme.background},body:{padding:20,gap:12,width:'100%',maxWidth:760,alignSelf:'center'},title:{color:t.theme.text,fontWeight:'900',fontSize:38},section:{color:t.theme.text,fontWeight:'800',fontSize:20},accent:{color:t.theme.accent,fontWeight:'800',letterSpacing:1},light:{color:t.theme.text,fontWeight:'600'},muted:{color:t.theme.muted},dark:{color:t.theme.background,fontWeight:'800'},row:{flexDirection:'row',flexWrap:'wrap',gap:8},chip:{borderRadius:10,padding:12,backgroundColor:t.theme.surface,alignSelf:'flex-start'},active:{backgroundColor:t.theme.accent},card:{backgroundColor:t.theme.surface,padding:14,borderRadius:12},scrim:{flex:1,backgroundColor:t.theme.scrim,justifyContent:'center',paddingHorizontal:12},panel:{backgroundColor:t.theme.panel,maxHeight:'90%',width:'100%',maxWidth:760,alignSelf:'center',borderRadius:22,overflow:'hidden'},panelBody:{padding:20,gap:12},header:{flexDirection:'row',alignItems:'center',gap:10},grow:{flex:1},player:{backgroundColor:t.theme.surface,minHeight:150,borderRadius:14,justifyContent:'center',alignItems:'center',gap:6}})},136,[137,36,138,173,180,187,44,188,150,189,195,200,203,204,205,198]);
+__d(function(g,r,i,a,m,exports,d){"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = App;
+const jsx_runtime_1 = r(d[15]);
+const theme_1 = r(d[0]);
+const react_1 = __importStar(r(d[1]));
+const react_native_1 = ({Modal:(function(x){return x.default ?? x})(r(d[2])),Pressable:(function(x){return x.default ?? x})(r(d[3])),ScrollView:(function(x){return x.default ?? x})(r(d[4])),StatusBar:(function(x){return x.default ?? x})(r(d[5])),StyleSheet:(function(x){return x.default ?? x})(r(d[6])),Text:(function(x){return x.default ?? x})(r(d[7])),View:(function(x){return x.default ?? x})(r(d[8]))});
+const react_native_safe_area_context_1 = r(d[9]);
+const MapFrame_1 = __importDefault(r(d[10]));
+const RequestPanel_1 = r(d[11]);
+const requests_1 = r(d[12]);
+const demo_1 = r(d[13]);
+const domain_1 = r(d[14]);
+function Home() {
+    const [demo] = (0, react_1.useState)(() => (0, demo_1.createDemo)(new Date()));
+    const [likes, setLikes] = (0, react_1.useState)(demo.likes);
+    const [tab, setTab] = (0, react_1.useState)('map');
+    const [city, setCity] = (0, react_1.useState)(demo_1.cities[0]);
+    const [spotId, setSpotId] = (0, react_1.useState)();
+    const [clipId, setClipId] = (0, react_1.useState)();
+    const [requests, setRequests] = (0, react_1.useState)(requests_1.loadRequests);
+    const [location, setLocation] = (0, react_1.useState)();
+    const [review, setReview] = (0, react_1.useState)(false);
+    const [feedback, setFeedback] = (0, react_1.useState)('');
+    const updateRequests = (items) => { (0, requests_1.saveRequests)(items); setRequests(items); };
+    const nearby = (0, react_1.useMemo)(() => (0, domain_1.spotsInCity)([...demo_1.spots, ...(0, requests_1.approvedSpots)(requests)], city.id), [city.id, requests]);
+    const spot = nearby.find(item => item.id === spotId);
+    const ranked = spot ? (0, domain_1.rankClips)(spot.id, demo.clips, likes, new Date(), city.timeZone) : [];
+    const playing = ranked.find(clip => clip.id === clipId) ?? ranked[0];
+    const leader = ranked[0];
+    const liked = likes.some(like => like.accountId === 'demo' && like.clipId === playing?.id);
+    const close = () => { setSpotId(undefined); setClipId(undefined); };
+    return (0, jsx_runtime_1.jsxs)(react_native_safe_area_context_1.SafeAreaView, { style: s.screen, children: [(0, jsx_runtime_1.jsx)(react_native_1.StatusBar, { barStyle: "light-content" }), (0, jsx_runtime_1.jsxs)(react_native_1.ScrollView, { contentContainerStyle: s.body, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { accessibilityRole: "header", style: s.title, children: "Picos" }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { accessibilityRole: "tablist", style: s.tabs, children: [(0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "tab", accessibilityState: { selected: tab === "map" }, onPress: () => { setLocation(undefined); setTab("map"); }, style: [s.chip, tab === "map" && s.active], children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: tab === "map" ? s.dark : s.light, children: "Mapa" }) }), (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "tab", accessibilityState: { selected: tab === "suggest" }, onPress: () => { close(); setTab("suggest"); }, style: [s.chip, tab === "suggest" && s.active], children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: tab === "suggest" ? s.dark : s.light, children: "Sugerir Pico" }) })] }), tab === "suggest" ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Escolha a cidade, mova o mapa at\u00E9 o local e confirme a localiza\u00E7\u00E3o." })
+                        : (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Escolha a cidade para explorar. Os locais exibidos s\u00E3o ilustrativos." }), (0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.row, children: demo_1.cities.map(item => (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", accessibilityState: { selected: city.id === item.id }, onPress: () => { close(); setLocation(undefined); setCity(item); }, style: [s.chip, city.id === item.id && s.active], children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: city.id === item.id ? s.dark : s.light, children: [item.name, " \u00B7 ", item.state] }) }, item.id)) }), (0, jsx_runtime_1.jsx)(MapFrame_1.default, { cityId: city.id, spots: nearby, onSpot: setSpotId, onSuggest: tab === "suggest" ? setLocation : undefined }, tab + city.id), tab === "suggest" ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [feedback ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.accent, accessibilityLiveRegion: "polite", children: feedback }) : null, (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", style: s.chip, onPress: () => setReview(true), children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: ["Solicita\u00E7\u00F5es neste dispositivo (", requests.filter(r => r.status === "pending").length, " pendentes)"] }) })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.section, children: [nearby.length, " ", nearby.length === 1 ? "pico" : "picos", " em ", city.name] }), nearby.length ? nearby.map(item => (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", onPress: () => setSpotId(item.id), style: s.card, children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: [item.name, "  >"] }) }, item.id)) : (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Ainda n\u00E3o h\u00E1 picos nesta cidade." })] })] }), location ? (0, jsx_runtime_1.jsx)(RequestPanel_1.RequestForm, { city: city.name, location: location, close: () => setLocation(undefined), submit: (name, description) => {
+                    const id = globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random().toString(36);
+                    const request = (0, requests_1.createRequest)(id, city.id, name, description, location);
+                    if (!request)
+                        return 'Informe um nome de 3 a 80 caracteres e confirme o local.';
+                    if (requests.length >= 500)
+                        return 'O limite de 500 solicitações neste dispositivo foi atingido.';
+                    updateRequests([request, ...requests]);
+                    setLocation(undefined);
+                    setFeedback('Solicitação salva neste dispositivo.');
+                    return '';
+                } }) : null, review ? (0, jsx_runtime_1.jsx)(RequestPanel_1.RequestReview, { items: requests, cityLabel: id => demo_1.cities.find(c => c.id === id)?.name ?? id, close: () => setReview(false), onDecision: (id, status) => updateRequests((0, requests_1.decide)(requests, id, status)) }) : null, (0, jsx_runtime_1.jsx)(react_native_1.Modal, { visible: !!spot, transparent: true, animationType: "fade", onRequestClose: close, children: (0, jsx_runtime_1.jsx)(react_native_safe_area_context_1.SafeAreaView, { edges: ['top', 'bottom', 'left', 'right'], style: s.scrim, children: (0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.panel, children: (0, jsx_runtime_1.jsxs)(react_native_1.ScrollView, { contentContainerStyle: s.panelBody, children: [(0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.header, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [s.section, s.grow], children: spot?.name }), (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", onPress: close, style: s.chip, children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.light, children: "Fechar" }) })] }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: spot?.description }), leader && playing ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.accent, children: [leader.weeklyLikes > 0 ? 'DESTAQUE DA SEMANA' : 'VÍDEO MAIS RECENTE', " \u00B7 ", leader.title] }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.player, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.light, children: playing.title }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Player ilustrativo \u00B7 sem arquivo de v\u00EDdeo" })] }), (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", accessibilityState: { selected: liked }, style: s.chip, onPress: () => { setClipId(playing.id); setLikes(list => (0, domain_1.toggleLike)(list, 'demo', playing.id, new Date())); }, children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: [liked ? 'Remover curtida' : 'Curtir', " \u00B7 ", playing.weeklyLikes, " na semana"] }) }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.section, children: "V\u00EDdeos do pico" }), ranked.map((clip, i) => (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", accessibilityState: { selected: clip.id === playing.id }, onPress: () => setClipId(clip.id), style: s.card, children: (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.light, children: [i + 1, ". ", clip.title, " \u00B7 ", clip.weeklyLikes, " na semana"] }) }, clip.id))] }) : (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Ainda n\u00E3o h\u00E1 v\u00EDdeos neste pico." })] }) }) }) })] });
+}
+function App() { return (0, jsx_runtime_1.jsx)(react_native_safe_area_context_1.SafeAreaProvider, { children: (0, jsx_runtime_1.jsx)(Home, {}) }); }
+const s = react_native_1.StyleSheet.create({
+    screen: { flex: 1, backgroundColor: theme_1.theme.background }, body: { padding: 20, gap: 12, width: '100%', maxWidth: 760, alignSelf: 'center' },
+    title: { color: theme_1.theme.text, fontWeight: '900', fontSize: 38, textAlign: 'center' }, tabs: { flexDirection: 'row', justifyContent: 'center', gap: 8 }, section: { color: theme_1.theme.text, fontWeight: '800', fontSize: 20 },
+    accent: { color: theme_1.theme.accent, fontWeight: '800', letterSpacing: 1 }, light: { color: theme_1.theme.text, fontWeight: '600' },
+    muted: { color: theme_1.theme.muted }, dark: { color: theme_1.theme.background, fontWeight: '800' }, row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    chip: { borderRadius: 10, padding: 12, backgroundColor: theme_1.theme.surface, alignSelf: 'flex-start' }, active: { backgroundColor: theme_1.theme.accent },
+    card: { backgroundColor: theme_1.theme.surface, padding: 14, borderRadius: 12 }, scrim: { flex: 1, backgroundColor: theme_1.theme.scrim, justifyContent: 'center', paddingHorizontal: 12 },
+    panel: { backgroundColor: theme_1.theme.panel, maxHeight: '90%', width: '100%', maxWidth: 760, alignSelf: 'center', borderRadius: 22, overflow: 'hidden' },
+    panelBody: { padding: 20, gap: 12 }, header: { flexDirection: 'row', alignItems: 'center', gap: 10 }, grow: { flex: 1 },
+    player: { backgroundColor: theme_1.theme.surface, minHeight: 150, borderRadius: 14, justifyContent: 'center', alignItems: 'center', gap: 6 }
+});
+},136,[137,36,138,173,180,187,44,188,150,189,195,200,203,204,205,198]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"theme",{enumerable:!0,get:function(){return t}});const t={background:"#000000",panel:"#432585",surface:"#4A3A6B",accent:"#FFD733",muted:"#FFF5A1",text:"#FFFFFF",danger:"#FFD3DB",scrim:"#000C"}},137,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return _}});var t=e(r(_d[0])),n=e(r(_d[1])),u=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){var u=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,u.get?u:{enumerable:!0,get:function(){return e[n]}})}),t.default=e,t})(r(_d[2])),o=e(r(_d[3])),l=e(r(_d[4])),s=e(r(_d[5])),f=e(r(_d[6])),c=["animationType","children","onDismiss","onRequestClose","onShow","transparent","visible"],d=0,v=[],p={};function b(){if(0!==v.length){var e=v[v.length-1];v.forEach(t=>{t in p&&p[t](t===e)})}}function h(e){e in p&&(p[e](!1),delete p[e]);var t=v.indexOf(e);-1!==t&&(v.splice(t,1),b())}function y(e,t){h(e),v.push(e),p[e]=t,b()}var _=u.forwardRef((e,v)=>{var p=e.animationType,b=e.children,_=e.onDismiss,E=e.onRequestClose,O=e.onShow,j=e.transparent,w=e.visible,C=void 0===w||w,D=(0,n.default)(e,c),M=u.useMemo(()=>d++,[]),P=u.useState(!1),R=P[0],S=P[1],k=u.useCallback(()=>{h(M),_&&_()},[M,_]),q=u.useCallback(()=>{y(M,S),O&&O()},[M,O]);return u.useEffect(()=>()=>h(M),[M]),u.createElement(o.default,null,u.createElement(l.default,{animationType:p,onDismiss:k,onShow:q,visible:C},u.createElement(f.default,{active:R},u.createElement(s.default,(0,t.default)({},D,{active:R,onRequestClose:E,ref:v,transparent:j}),b))))})},138,[29,45,36,139,140,149,172]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return d}});var e,t=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){var u=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,u.get?u:{enumerable:!0,get:function(){return e[n]}})}),t.default=e,t})(r(_d[0])),n=r(_d[1]),u=r(_d[2]),c=(e=u)&&e.__esModule?e:{default:e};var d=function(e){var u=e.children,d=t.useRef(null);if(c.default&&!d.current){var o=document.createElement('div');o&&document.body&&(document.body.appendChild(o),d.current=o)}return t.useEffect(()=>{if(c.default)return()=>{document.body&&d.current&&(document.body.removeChild(d.current),d.current=null)}},[]),d.current&&c.default?(0,n.createPortal)(u,d.current):null}},139,[36,38,41]);
@@ -239,9 +333,247 @@ __d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule'
 __d(function(g,_r,i,a,m,_e,_d){"use strict";const t=["style","mode","edges"];function e(t){return t&&t.__esModule?t:{default:t}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"SafeAreaView",{enumerable:!0,get:function(){return s}});var r=e(_r(_d[0])),n=(function(t){if(t&&t.__esModule)return t;var e={};return t&&Object.keys(t).forEach(function(r){var n=Object.getOwnPropertyDescriptor(t,r);Object.defineProperty(e,r,n.get?n:{enumerable:!0,get:function(){return t[r]}})}),e.default=t,e})(_r(_d[1])),o=e(_r(_d[2])),d=e(_r(_d[3])),f=_r(_d[4]);function u(){return u=Object.assign?Object.assign.bind():function(t){for(var e=1;e<arguments.length;e++){var r=arguments[e];for(var n in r)({}).hasOwnProperty.call(r,n)&&(t[n]=r[n])}return t},u.apply(null,arguments)}const l={top:'additive',left:'additive',bottom:'additive',right:'additive'};function c(t,e,r){switch(r){case'off':return e;case'maximum':return Math.max(e,t);default:return e+t}}const s=n.forwardRef((e,s)=>{let{style:p={},mode:b,edges:h}=e,v=(0,r.default)(e,t);const y=(0,f.useSafeAreaInsets)(),O=n.useMemo(()=>null==h?l:Array.isArray(h)?h.reduce((t,e)=>(t[e]='additive',t),{}):h,[h]),_=n.useMemo(()=>{const t=o.default.flatten(p);if('margin'===b){const{margin:e=0,marginVertical:r=e,marginHorizontal:n=e,marginTop:o=r,marginRight:d=n,marginBottom:f=r,marginLeft:u=n}=t,l={marginTop:c(y.top,o,O.top),marginRight:c(y.right,d,O.right),marginBottom:c(y.bottom,f,O.bottom),marginLeft:c(y.left,u,O.left)};return[p,l]}{const{padding:e=0,paddingVertical:r=e,paddingHorizontal:n=e,paddingTop:o=r,paddingRight:d=n,paddingBottom:f=r,paddingLeft:u=n}=t,l={paddingTop:c(y.top,o,O.top),paddingRight:c(y.right,d,O.right),paddingBottom:c(y.bottom,f,O.bottom),paddingLeft:c(y.left,u,O.left)};return[p,l]}},[O.bottom,O.left,O.right,O.top,y.bottom,y.left,y.right,y.top,b,p]);return n.createElement(d.default,u({style:_},v,{ref:s}))})},192,[124,36,44,150,190]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"initialWindowMetrics",{enumerable:!0,get:function(){return n}}),Object.defineProperty(e,"initialWindowSafeAreaInsets",{enumerable:!0,get:function(){return t}});const n=null,t=null},193,[]);
 __d(function(g,r,i,a,m,e,d){},194,[]);
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]),s=r(d[1]),o=r(d[2]),n=r(d[3]);function c({cityId:c,spots:u,onSpot:l,onSuggest:p}){const f=(0,t.useRef)(null),w=(0,t.useMemo)(()=>(0,s.mapDocument)(c,u),[c,u]);return(0,t.useEffect)(()=>{const t=t=>{if(t.source!==f.current?.contentWindow)return;const s=(0,o.selectMessage)(t.data,u);if(s)l(s);else{const s=(0,o.locationMessage)(t.data);s&&p(s)}};return window.addEventListener('message',t),()=>window.removeEventListener('message',t)},[u,l,p]),(0,n.jsx)("iframe",{ref:f,title:"Mapa mundial dos picos",srcDoc:w,sandbox:"allow-scripts allow-popups allow-popups-to-escape-sandbox",style:{display:'block',width:'100%',height:350,border:0,borderRadius:18}})}},195,[36,196,197,198]);
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.mapDocument=function(o,s){const p=JSON.stringify((0,n.mapPayload)(o,s)).replace(/</g,'\\u003c');return`<!doctype html><html lang="pt-BR"><head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com 'unsafe-inline'; style-src https://unpkg.com 'unsafe-inline'; img-src https://tiles.openfreemap.org data: blob:; connect-src https://tiles.openfreemap.org; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'">\n  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css" integrity="sha256-Ha6JJe5ZBuRC8P1wKN3tKIQ4G5rNengOUnACXgn8fF4=" crossorigin="anonymous">\n  <style>\n    html,body,#map{height:100%;margin:0;background:${t.theme.background};font:14px system-ui,sans-serif}\n    .actions{position:absolute;z-index:10;top:10px;right:10px;display:flex;gap:6px}\n    .actions button{min-height:40px;padding:0 10px;border:1px solid ${t.theme.muted};border-radius:7px;background:${t.theme.panel};color:${t.theme.text};font-weight:700;cursor:pointer}\n    #suggest{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:10;border:1px solid ${t.theme.background};border-radius:8px;background:${t.theme.accent};color:${t.theme.background};padding:10px;font-weight:800;white-space:nowrap;cursor:pointer}\n    .maplibregl-ctrl-group{background:${t.theme.panel}}\n    .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}\n    button:focus-visible{outline:2px solid ${t.theme.accent};outline-offset:2px}\n    #suggest[disabled]{opacity:.55;cursor:default}\n    .target{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;color:${t.theme.background};font-size:24px;text-shadow:0 0 3px white}\n    .picos-pin{width:34px;height:34px;display:grid;place-items:center;background:${t.theme.accent};color:${t.theme.background};border:2px solid ${t.theme.background};border-radius:50%;font-weight:800;box-sizing:border-box;box-shadow:0 1px 4px #0006;cursor:pointer}\n    #status{position:absolute;bottom:26px;left:10px;max-width:75%;z-index:10;background:${t.theme.panel};color:${t.theme.text};border-radius:7px;padding:7px 10px;pointer-events:none}\n  </style></head><body>\n  <div id="map" aria-label="Mapa interativo mundial"></div>\n  <div class="actions"><button id="city" disabled>Voltar \xe0 cidade</button><button id="world" disabled>Mundo</button></div>\n  <span class="target" aria-hidden="true">+</span><button id="suggest" disabled>Sugerir ponto no centro</button>\n  <span id="status" role="status">Carregando o mapa.</span>\n  <script src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js" integrity="sha256-VYO6tYxE3T+h6noUzJ2iAtqHOsDUWrcu2xQoIIYW/XI=" crossorigin="anonymous"><\/script>\n  <script>\n    const data = ${p}, status = document.getElementById('status');\n    const unavailable = () => {\n      status.hidden = false;\n      status.textContent = 'Mapa indispon\xedvel. A lista de picos continua dispon\xedvel.';\n    };\n    if (!window.maplibregl) unavailable();\n    else try {\n      const center = [data.center[1], data.center[0]];\n      const map = new maplibregl.Map({\n        container: 'map', style: '${n.MAP_STYLE_URL}',\n        center, zoom: data.zoom - 1, minZoom: 1, maxZoom: 19,\n        dragRotate: false, pitchWithRotate: false, touchPitch: false\n      });\n      map.touchZoomRotate.disableRotation();\n      map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-left');\n      let loaded = false;\n      const timeout = setTimeout(() => { if (!loaded) unavailable(); }, 12000);\n      let hadError = false;\n      const ready = () => {\n        if (loaded) return;\n        loaded = true;\n        clearTimeout(timeout);\n        status.hidden = true;\n      };\n      map.once('load', () => {\n        if (!hadError || map.queryRenderedFeatures().length > 0) ready();\n      });\n      map.on('render', () => {\n        if (!loaded && map.isStyleLoaded() && map.queryRenderedFeatures().length > 0) ready();\n      });\n      map.on('error', () => { hadError = true; });\n      const send = message => {\n        const payload = JSON.stringify(message);\n        if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(payload);\n        else window.parent.postMessage(payload, '*');\n      };\n      data.points.forEach(point => {\n        const pin = document.createElement('button');\n        pin.type = 'button';\n        pin.className = 'picos-pin';\n        pin.title = point.name;\n        pin.setAttribute('aria-label', 'Abrir ' + point.name);\n        pin.addEventListener('click', () => send({type:'picos:select', id:point.id}));\n        new maplibregl.Marker({element:pin}).setLngLat([point.position[1], point.position[0]]).addTo(map);\n      });\n      const suggest = document.getElementById('suggest');\n      const syncSuggest = () => { suggest.disabled = map.getZoom() < 11; suggest.textContent = suggest.disabled ? 'Aproxime para sugerir um pico' : 'Sugerir ponto no centro'; };\n      map.on('zoomend', syncSuggest);\n      syncSuggest();\n      suggest.onclick = () => {\n        const pos = map.getCenter().wrap();\n        send({type:'picos:suggest', location:[pos.lat,pos.lng]});\n      };\n      document.getElementById('city').disabled = false;\n      document.getElementById('world').disabled = false;\n      document.getElementById('city').onclick = () => map.jumpTo({center, zoom:data.zoom - 1});\n      document.getElementById('world').onclick = () => map.jumpTo({center:[0,18], zoom:1});\n    } catch { unavailable(); }\n  <\/script></body></html>`};var t=r(d[0]),n=r(d[1])},196,[137,197]);
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"MAP_STYLE_URL",{enumerable:!0,get:function(){return t}}),Object.defineProperty(e,"cityCenters",{enumerable:!0,get:function(){return n}}),e.mapPayload=function(t,l){return{center:n[t]??[0,0],zoom:n[t]?14:2,points:l.filter(n=>n.cityId===t).flatMap(t=>{const n=t.location??o[t.id];return n?[{id:t.id,name:t.name,position:n}]:[]})}},e.selectMessage=function(t,n){if('string'!=typeof t||t.length>256)return null;try{const o=JSON.parse(t);return'picos:select'===o?.type&&'string'==typeof o.id&&n.some(t=>t.id===o.id)?o.id:null}catch{return null}},e.locationMessage=function(t){if('string'!=typeof t||t.length>256)return null;try{const n=JSON.parse(t);if('picos:suggest'!==n?.type||!Array.isArray(n.location))return null;const[o,l]=n.location;return 2===n.location.length&&'number'==typeof o&&Math.abs(o)<=85&&'number'==typeof l&&Math.abs(l)<=180?[o,l]:null}catch{return null}};const t='https://tiles.openfreemap.org/styles/positron',n={petrolina:[-9.3891,-40.5019],juazeiro:[-9.4198,-40.5036]},o={edge:[-9.3936,-40.5031],banks:[-9.3852,-40.5104],rail:[-9.3804,-40.4978],flat:[-9.4242,-40.5028]}},197,[]);
+__d(function(g,r,i,a,m,exports,d){"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = MapFrame;
+const jsx_runtime_1 = r(d[3]);
+const react_1 = __importStar(r(d[0]));
+const mapDocument_1 = r(d[1]);
+const mapWorld_1 = r(d[2]);
+function MapFrame({ cityId, spots, onSpot, onSuggest }) {
+    const ref = (0, react_1.useRef)(null);
+    const html = (0, react_1.useMemo)(() => (0, mapDocument_1.mapDocument)(cityId, spots, !!onSuggest), [cityId, spots, onSuggest]);
+    (0, react_1.useEffect)(() => {
+        const handle = (event) => {
+            if (event.source !== ref.current?.contentWindow)
+                return;
+            const id = (0, mapWorld_1.selectMessage)(event.data, spots);
+            if (id)
+                onSpot(id);
+            else {
+                const location = (0, mapWorld_1.locationMessage)(event.data);
+                if (location)
+                    onSuggest?.(location);
+            }
+        };
+        window.addEventListener('message', handle);
+        return () => window.removeEventListener('message', handle);
+    }, [spots, onSpot, onSuggest]);
+    return (0, jsx_runtime_1.jsx)("iframe", { ref: ref, title: "Mapa mundial dos picos", srcDoc: html, sandbox: "allow-scripts allow-popups allow-popups-to-escape-sandbox", style: { display: 'block', width: '100%', height: 350, border: 0, borderRadius: 18 } });
+}
+},195,[36,196,197,198]);
+__d(function(g,r,i,a,m,exports,d){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.mapDocument = mapDocument;
+const theme_1 = r(d[0]);
+const mapWorld_1 = r(d[1]);
+function mapDocument(cityId, spots, canSuggest = false) {
+    const data = JSON.stringify((0, mapWorld_1.mapPayload)(cityId, spots)).replace(/</g, '\\u003c');
+    return `<!doctype html><html lang="pt-BR"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com 'unsafe-inline'; style-src https://unpkg.com 'unsafe-inline'; img-src https://tiles.openfreemap.org https://tiles.maps.eox.at data: blob:; connect-src https://tiles.openfreemap.org https://tiles.maps.eox.at; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css" integrity="sha256-Ha6JJe5ZBuRC8P1wKN3tKIQ4G5rNengOUnACXgn8fF4=" crossorigin="anonymous">
+  <style>
+    html,body,#map{height:100%;margin:0;background:${theme_1.theme.background};font:14px system-ui,sans-serif}
+    .actions{position:absolute;z-index:10;top:10px;right:10px;display:flex;gap:6px}
+    .actions button{min-height:40px;padding:0 10px;border:1px solid ${theme_1.theme.muted};border-radius:7px;background:${theme_1.theme.panel};color:${theme_1.theme.text};font-weight:700;cursor:pointer}
+    .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner{font-size:10px;line-height:1.25}
+    .maplibregl-ctrl-bottom-right{max-width:100%}
+    #suggest{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);z-index:10;border:1px solid ${theme_1.theme.background};border-radius:8px;background:${theme_1.theme.accent};color:${theme_1.theme.background};padding:10px;font-weight:800;white-space:nowrap;cursor:pointer}
+    .maplibregl-ctrl-group{background:${theme_1.theme.panel}}
+    .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+    button:focus-visible{outline:2px solid ${theme_1.theme.accent};outline-offset:2px}
+    #suggest[disabled]{opacity:.55;cursor:default}
+    .target{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;color:${theme_1.theme.background};font-size:24px;text-shadow:0 0 3px white}
+    .picos-pin{width:34px;height:34px;display:grid;place-items:center;background:${theme_1.theme.accent};color:${theme_1.theme.background};border:2px solid ${theme_1.theme.background};border-radius:50%;font-weight:800;box-sizing:border-box;box-shadow:0 1px 4px #0006;cursor:pointer}
+    #status{position:absolute;top:58px;left:10px;max-width:75%;z-index:10;background:${theme_1.theme.panel};color:${theme_1.theme.text};border-radius:7px;padding:7px 10px;pointer-events:none}
+  </style></head><body>
+  <div id="map" aria-label="Mapa interativo mundial"></div>
+  <div class="actions"><button id="city" disabled>Voltar à cidade</button><button id="world" disabled>Mundo</button><button id="basemap" type="button" aria-label="Visão de satélite" aria-pressed="true" disabled>Satélite</button></div>
+  ${canSuggest ? '<span class="target" aria-hidden="true">+</span><button id="suggest" disabled>Confirmar localização</button>' : ''}
+  <span id="status" role="status">Carregando o mapa.</span>
+  <script src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js" integrity="sha256-VYO6tYxE3T+h6noUzJ2iAtqHOsDUWrcu2xQoIIYW/XI=" crossorigin="anonymous"></script>
+  <script>
+    const data = ${data}, status = document.getElementById('status');
+    const unavailable = () => {
+      status.hidden = false;
+      status.textContent = 'Mapa indisponível. A lista de picos continua disponível.';
+    };
+    if (!window.maplibregl) unavailable();
+    else try {
+      const center = [data.center[1], data.center[0]];
+      const satelliteStyle = ${JSON.stringify(mapWorld_1.SATELLITE_STYLE)};
+      const map = new maplibregl.Map({
+        container: 'map', style: satelliteStyle,
+        attributionControl: false,
+        center, zoom: data.zoom - 1, minZoom: 1, maxZoom: 19,
+        dragRotate: false, pitchWithRotate: false, touchPitch: false
+      });
+      map.touchZoomRotate.disableRotation();
+      map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-left');
+      map.addControl(new maplibregl.AttributionControl({compact:false}), 'bottom-right');
+      const basemap = document.getElementById('basemap');
+      let mode = 'satellite', ready = false, timer;
+      const markReady = () => {
+        if (ready) return;
+        ready = true;
+        clearTimeout(timer);
+        status.hidden = true;
+      };
+      const waitForMap = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (ready) return;
+          if (mode === 'satellite') switchMap('streets', 'Satélite indisponível. Carregando o mapa de ruas.');
+          else unavailable();
+        }, 10000);
+      };
+      const switchMap = (next, message) => {
+        mode = next;
+        ready = false;
+        basemap.textContent = mode === 'satellite' ? 'Satélite' : 'Ruas';
+        basemap.setAttribute('aria-pressed', String(mode === 'satellite'));
+        status.hidden = false;
+        status.textContent = message || 'Carregando o mapa.';
+        map.setStyle(mode === 'satellite' ? satelliteStyle : '${mapWorld_1.MAP_STYLE_URL}', {diff:false});
+        waitForMap();
+      };
+      map.on('sourcedata', event => {
+        if (mode === 'satellite' && event.sourceId === 'satellite' && event.tile?.state === 'loaded') markReady();
+      });
+      map.on('render', () => {
+        if (mode === 'streets' && !ready && map.isStyleLoaded() && map.queryRenderedFeatures().length > 0) markReady();
+      });
+      basemap.disabled = false;
+      basemap.onclick = () => switchMap(mode === 'satellite' ? 'streets' : 'satellite');
+      waitForMap();
+      const send = message => {
+        const payload = JSON.stringify(message);
+        if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(payload);
+        else window.parent.postMessage(payload, '*');
+      };
+      data.points.forEach(point => {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'picos-pin';
+        pin.title = point.name;
+        pin.setAttribute('aria-label', 'Abrir ' + point.name);
+        pin.addEventListener('click', () => send({type:'picos:select', id:point.id}));
+        new maplibregl.Marker({element:pin}).setLngLat([point.position[1], point.position[0]]).addTo(map);
+      });
+      const suggest = document.getElementById('suggest');
+      if (suggest) {
+        const syncSuggest = () => { suggest.disabled = map.getZoom() < 11; suggest.textContent = suggest.disabled ? 'Aproxime para confirmar' : 'Confirmar localização'; };
+        map.on('zoomend', syncSuggest);
+        syncSuggest();
+        suggest.onclick = () => {
+          const pos = map.getCenter().wrap();
+          send({type:'picos:suggest', location:[pos.lat,pos.lng]});
+        };
+      }
+      document.getElementById('city').disabled = false;
+      document.getElementById('world').disabled = false;
+      document.getElementById('city').onclick = () => map.jumpTo({center, zoom:data.zoom - 1});
+      document.getElementById('world').onclick = () => map.jumpTo({center:[0,18], zoom:1});
+    } catch { unavailable(); }
+  </script></body></html>`;
+}
+},196,[137,197]);
+__d(function(g,r,i,a,m,exports,d){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.cityCenters = exports.SATELLITE_STYLE = exports.SATELLITE_ATTRIBUTION_URL = exports.MAP_STYLE_URL = void 0;
+exports.mapPayload = mapPayload;
+exports.selectMessage = selectMessage;
+exports.locationMessage = locationMessage;
+exports.MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
+exports.SATELLITE_ATTRIBUTION_URL = 'https://cloudless.eox.at/';
+exports.SATELLITE_STYLE = {
+    version: 8,
+    sources: {
+        satellite: {
+            type: 'raster', tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg'], tileSize: 256, maxzoom: 14,
+            attribution: '<a href="' + exports.SATELLITE_ATTRIBUTION_URL + '" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)',
+        },
+    },
+    layers: [{ id: 'satellite', type: 'raster', source: 'satellite' }],
+};
+exports.cityCenters = {
+    petrolina: [-9.3891, -40.5019],
+    juazeiro: [-9.4198, -40.5036],
+};
+// Coordenadas demonstrativas: não constituem um catálogo de locais reais.
+const demoCoordinates = {
+    edge: [-9.3936, -40.5031], banks: [-9.3852, -40.5104],
+    rail: [-9.3804, -40.4978], flat: [-9.4242, -40.5028],
+};
+function mapPayload(cityId, spots) {
+    return { center: exports.cityCenters[cityId] ?? [0, 0],
+        zoom: exports.cityCenters[cityId] ? 14 : 2,
+        points: spots.filter(s => s.cityId === cityId).flatMap(spot => {
+            const position = spot.location ?? demoCoordinates[spot.id];
+            return position ? [{ id: spot.id, name: spot.name, position }] : [];
+        }) };
+}
+function selectMessage(data, spots) {
+    if (typeof data !== 'string' || data.length > 256)
+        return null;
+    try {
+        const msg = JSON.parse(data);
+        return msg?.type === 'picos:select' && typeof msg.id === 'string' && spots.some(s => s.id === msg.id) ? msg.id : null;
+    }
+    catch {
+        return null;
+    }
+}
+function locationMessage(data) {
+    if (typeof data !== 'string' || data.length > 256)
+        return null;
+    try {
+        const msg = JSON.parse(data);
+        if (msg?.type !== 'picos:suggest' || !Array.isArray(msg.location))
+            return null;
+        const [lat, lng] = msg.location;
+        return msg.location.length === 2 && typeof lat === 'number' && Math.abs(lat) <= 85
+            && typeof lng === 'number' && Math.abs(lng) <= 180 ? [lat, lng] : null;
+    }
+    catch {
+        return null;
+    }
+}
+},197,[]);
 __d(function(g,r,i,a,m,e,d){'use strict';m.exports=r(d[0])},198,[199]);
 __d(function(g,r,i,a,m,e,d){
 /**
@@ -254,7 +586,77 @@ __d(function(g,r,i,a,m,e,d){
    * LICENSE file in the root directory of this source tree.
    */
 "use strict";var n=Symbol.for("react.transitional.element"),t=Symbol.for("react.fragment");function o(t,o,f){var l=null;if(void 0!==f&&(l=""+f),void 0!==o.key&&(l=""+o.key),"key"in o)for(var y in f={},o)"key"!==y&&(f[y]=o[y]);else f=o;return o=f.ref,{$$typeof:n,type:t,key:l,ref:void 0!==o?o:null,props:f}}e.Fragment=t,e.jsx=o,e.jsxs=o},199,[]);
-__d(function(g,_r,i,a,m,_e,d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),_e.RequestForm=function({city:e,location:o,close:n,submit:r}){const[s,c]=(0,l.useState)(''),[f,p]=(0,l.useState)(''),[y,S]=(0,l.useState)('');return(0,x.jsxs)(v,{title:"Sugerir um pico",close:n,children:[(0,x.jsxs)(u.default,{style:C.muted,children:[e," \xb7 ",b(o)]}),(0,x.jsx)(u.default,{style:C.muted,children:"Confira se o ponto fica na cidade selecionada. Ele s\xf3 entra no mapa ap\xf3s aprova\xe7\xe3o."}),(0,x.jsx)(h.default,{accessibilityLabel:"Nome do pico",style:C.input,placeholder:"Nome do pico",placeholderTextColor:t.theme.muted,maxLength:80,value:s,onChangeText:c}),(0,x.jsx)(h.default,{accessibilityLabel:"Descri\xe7\xe3o opcional",style:[C.input,C.notes],placeholder:"Descri\xe7\xe3o opcional: o que d\xe1 pra fazer l\xe1?",placeholderTextColor:t.theme.muted,multiline:!0,maxLength:400,value:f,onChangeText:p}),y?(0,x.jsx)(u.default,{style:C.error,accessibilityLiveRegion:"polite",children:y}):null,(0,x.jsx)(u.default,{style:C.muted,children:"Demonstra\xe7\xe3o local. Use dados fict\xedcios."}),(0,x.jsx)(j,{label:"Enviar solicita\xe7\xe3o",action:()=>S(r(s,f)),primary:!0})]})},_e.RequestReview=function({items:e,cityLabel:t,close:l,onDecision:o}){return(0,x.jsxs)(v,{title:"Solicita\xe7\xf5es",close:l,children:[(0,x.jsx)(u.default,{style:C.muted,children:"Simula\xe7\xe3o da equipe. Os dados n\xe3o s\xe3o enviados para outros usu\xe1rios."}),e.length?e.map(e=>(0,x.jsxs)(f.default,{style:C.card,children:[(0,x.jsxs)(u.default,{style:C.text,children:[e.name," \xb7 ",y[e.status]]}),(0,x.jsxs)(u.default,{style:C.muted,children:[t(e.cityId)," \xb7 ",b(e.location)]}),e.description?(0,x.jsx)(u.default,{style:C.muted,children:e.description}):null,'pending'===e.status?(0,x.jsxs)(f.default,{style:C.actions,children:[(0,x.jsx)(j,{label:"Aprovar",action:()=>o(e.id,'approved'),primary:!0}),(0,x.jsx)(j,{label:"Recusar",action:()=>o(e.id,'rejected')})]}):null]},e.id)):(0,x.jsx)(u.default,{style:C.muted,children:"Nenhuma solicita\xe7\xe3o por enquanto."})]})};var t=_r(d[0]),l=_r(d[1]),o=e(_r(d[2])),n=e(_r(d[3]));_r(d[4]);var r=e(_r(d[5])),s=e(_r(d[6])),c=e(_r(d[7])),u=e(_r(d[8])),h=e(_r(d[9])),f=e(_r(d[10])),p=_r(d[11]),x=_r(d[12]);const y={pending:'Pendente',approved:'Aprovada',rejected:'Recusada'},b=e=>e.map(e=>e.toFixed(5)).join(', ');function j({label:e,action:t,primary:l=!1}){return(0,x.jsx)(r.default,{accessibilityRole:"button",onPress:t,style:[C.button,l&&C.primary],children:(0,x.jsx)(u.default,{style:l?C.dark:C.text,children:e})})}function v({title:e,close:t,children:l}){return(0,x.jsx)(n.default,{visible:!0,transparent:!0,animationType:"fade",onRequestClose:t,children:(0,x.jsx)(p.SafeAreaView,{style:C.scrim,children:(0,x.jsx)(o.default,{behavior:void 0,style:C.frame,children:(0,x.jsx)(f.default,{style:C.panel,children:(0,x.jsxs)(s.default,{keyboardShouldPersistTaps:"handled",contentContainerStyle:C.body,children:[(0,x.jsxs)(f.default,{style:C.row,children:[(0,x.jsx)(u.default,{style:C.title,children:e}),(0,x.jsx)(j,{label:"Fechar",action:t})]}),l]})})})})})}const C=c.default.create({scrim:{flex:1,backgroundColor:t.theme.scrim,paddingHorizontal:12},frame:{flex:1,justifyContent:'center'},panel:{width:'100%',maxWidth:580,maxHeight:'90%',alignSelf:'center',borderRadius:22,overflow:'hidden',backgroundColor:t.theme.panel},body:{padding:20,gap:12},row:{flexDirection:'row',alignItems:'center',gap:10},actions:{flexDirection:'row',gap:8},title:{flex:1,color:t.theme.text,fontSize:22,fontWeight:'800'},text:{color:t.theme.text,fontWeight:'700'},muted:{color:t.theme.muted,fontSize:14},dark:{color:t.theme.background,fontWeight:'800'},error:{color:t.theme.danger},button:{padding:12,borderRadius:10,backgroundColor:t.theme.surface,alignSelf:'flex-start'},primary:{backgroundColor:t.theme.accent},input:{minHeight:46,padding:12,borderRadius:10,backgroundColor:t.theme.surface,color:t.theme.text,fontSize:16},notes:{minHeight:84,textAlignVertical:'top'},card:{gap:8,padding:12,borderRadius:10,backgroundColor:t.theme.surface}})},200,[137,36,201,138,96,173,180,44,188,202,150,189,198]);
+__d(function(g,r,i,a,m,exports,d){"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.RequestForm = RequestForm;
+exports.RequestReview = RequestReview;
+const jsx_runtime_1 = r(d[12]);
+const theme_1 = r(d[0]);
+const react_1 = __importStar(r(d[1]));
+const react_native_1 = ({Modal:(function(x){return x.default ?? x})(r(d[3])),Pressable:(function(x){return x.default ?? x})(r(d[5])),ScrollView:(function(x){return x.default ?? x})(r(d[6])),StyleSheet:(function(x){return x.default ?? x})(r(d[7])),Text:(function(x){return x.default ?? x})(r(d[8])),View:(function(x){return x.default ?? x})(r(d[10])),KeyboardAvoidingView:(function(x){return x.default ?? x})(r(d[2])),Platform:(function(x){return x.default ?? x})(r(d[4])),TextInput:(function(x){return x.default ?? x})(r(d[9]))});
+const react_native_safe_area_context_1 = r(d[11]);
+const labels = { pending: 'Pendente', approved: 'Aprovada', rejected: 'Recusada' };
+const coord = (p) => p.map(n => n.toFixed(5)).join(', ');
+function Button({ label, action, primary = false }) {
+    return (0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", onPress: action, style: [s.button, primary && s.primary], children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: primary ? s.dark : s.text, children: label }) });
+}
+function Panel({ title, close, children }) {
+    return (0, jsx_runtime_1.jsx)(react_native_1.Modal, { visible: true, transparent: true, animationType: "fade", onRequestClose: close, children: (0, jsx_runtime_1.jsx)(react_native_safe_area_context_1.SafeAreaView, { style: s.scrim, children: (0, jsx_runtime_1.jsx)(react_native_1.KeyboardAvoidingView, { behavior: react_native_1.Platform.OS === 'ios' ? 'padding' : undefined, style: s.frame, children: (0, jsx_runtime_1.jsx)(react_native_1.View, { style: s.panel, children: (0, jsx_runtime_1.jsxs)(react_native_1.ScrollView, { keyboardShouldPersistTaps: "handled", contentContainerStyle: s.body, children: [(0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.row, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.title, children: title }), (0, jsx_runtime_1.jsx)(Button, { label: "Fechar", action: close })] }), children] }) }) }) }) });
+}
+function RequestForm({ city, location, close, submit }) {
+    const [name, setName] = (0, react_1.useState)('');
+    const [description, setDescription] = (0, react_1.useState)('');
+    const [error, setError] = (0, react_1.useState)('');
+    return (0, jsx_runtime_1.jsxs)(Panel, { title: "Sugerir Pico", close: close, children: [(0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.muted, children: [city, " \u00B7 ", coord(location)] }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Confira se o ponto fica na cidade selecionada. Ele s\u00F3 entra no mapa ap\u00F3s aprova\u00E7\u00E3o." }), (0, jsx_runtime_1.jsx)(react_native_1.TextInput, { accessibilityLabel: "Nome do pico", style: s.input, placeholder: "Nome do pico", placeholderTextColor: theme_1.theme.muted, maxLength: 80, value: name, onChangeText: setName }), (0, jsx_runtime_1.jsx)(react_native_1.TextInput, { accessibilityLabel: "Descri\u00E7\u00E3o opcional", style: [s.input, s.notes], placeholder: "Descri\u00E7\u00E3o opcional: o que d\u00E1 pra fazer l\u00E1?", placeholderTextColor: theme_1.theme.muted, multiline: true, maxLength: 400, value: description, onChangeText: setDescription }), error ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.error, accessibilityLiveRegion: "polite", children: error }) : null, (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "A solicita\u00E7\u00E3o fica neste dispositivo. N\u00E3o inclua dados pessoais." }), (0, jsx_runtime_1.jsx)(Button, { label: "Enviar solicita\u00E7\u00E3o", action: () => setError(submit(name, description)), primary: true })] });
+}
+function RequestReview({ items, cityLabel, close, onDecision }) {
+    return (0, jsx_runtime_1.jsxs)(Panel, { title: "Solicita\u00E7\u00F5es", close: close, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "As decis\u00F5es ficam salvas neste dispositivo e n\u00E3o s\u00E3o compartilhadas." }), !items.length ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: "Nenhuma solicita\u00E7\u00E3o por enquanto." }) : items.map(r => (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.card, children: [(0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.text, children: [r.name, " \u00B7 ", labels[r.status]] }), (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: s.muted, children: [cityLabel(r.cityId), " \u00B7 ", coord(r.location)] }), r.description ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: s.muted, children: r.description }) : null, r.status === 'pending' ? (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: s.actions, children: [(0, jsx_runtime_1.jsx)(Button, { label: "Aprovar", action: () => onDecision(r.id, 'approved'), primary: true }), (0, jsx_runtime_1.jsx)(Button, { label: "Recusar", action: () => onDecision(r.id, 'rejected') })] }) : null] }, r.id))] });
+}
+const s = react_native_1.StyleSheet.create({
+    scrim: { flex: 1, backgroundColor: theme_1.theme.scrim, paddingHorizontal: 12 },
+    frame: { flex: 1, justifyContent: 'center' },
+    panel: { width: '100%', maxWidth: 580, maxHeight: '90%', alignSelf: 'center', borderRadius: 22, overflow: 'hidden', backgroundColor: theme_1.theme.panel },
+    body: { padding: 20, gap: 12 }, row: { flexDirection: 'row', alignItems: 'center', gap: 10 }, actions: { flexDirection: 'row', gap: 8 },
+    title: { flex: 1, color: theme_1.theme.text, fontSize: 22, fontWeight: '800' }, text: { color: theme_1.theme.text, fontWeight: '700' },
+    muted: { color: theme_1.theme.muted, fontSize: 14 }, dark: { color: theme_1.theme.background, fontWeight: '800' }, error: { color: theme_1.theme.danger },
+    button: { padding: 12, borderRadius: 10, backgroundColor: theme_1.theme.surface, alignSelf: 'flex-start' }, primary: { backgroundColor: theme_1.theme.accent },
+    input: { minHeight: 46, padding: 12, borderRadius: 10, backgroundColor: theme_1.theme.surface, color: theme_1.theme.text, fontSize: 16 },
+    notes: { minHeight: 84, textAlignVertical: 'top' }, card: { gap: 8, padding: 12, borderRadius: 10, backgroundColor: theme_1.theme.surface },
+});
+},200,[137,36,201,138,96,173,180,44,188,202,150,189,198]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return c}});var t=e(r(_d[0])),n=e(r(_d[1])),o=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){var o=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,o.get?o:{enumerable:!0,get:function(){return e[n]}})}),t.default=e,t})(r(_d[2])),u=e(r(_d[3])),f=["behavior","contentContainerStyle","keyboardVerticalOffset"];class s extends o.Component{constructor(){super(...arguments),this.frame=null,this.onLayout=e=>{this.frame=e.nativeEvent.layout}}relativeKeyboardHeight(e){var t=this.frame;if(!t||!e)return 0;var n=e.screenY-(this.props.keyboardVerticalOffset||0);return Math.max(t.y+t.height-n,0)}onKeyboardChange(e){}render(){var e=this.props,s=(e.behavior,e.contentContainerStyle,e.keyboardVerticalOffset,(0,n.default)(e,f));return o.createElement(u.default,(0,t.default)({onLayout:this.onLayout},s))}}var c=s},201,[29,45,36,150]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){var o=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,o.get?o:{enumerable:!0,get:function(){return e[n]}})}),t.default=e,t}function t(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return w}});var n=e(r(_d[0])),o=t(r(_d[1])),l=e(r(_d[2])),u=t(r(_d[3])),d=t(r(_d[4])),c=t(r(_d[5])),s=t(r(_d[6])),p=t(r(_d[7])),h=t(r(_d[8])),v=r(_d[9]),f=t(r(_d[10])),S=t(r(_d[11])),R=(e,t)=>{var n=e.selectionEnd,o=e.selectionStart,l=t.start,u=t.end;return l!==o||u!==n},C=(e,t)=>{if(R(e,t)){var n=t.start,o=t.end;try{e.setSelectionRange(n,o||n)}catch(e){}}},y=Object.assign({},l.defaultProps,l.accessibilityProps,l.clickProps,l.focusProps,l.keyboardProps,l.mouseProps,l.touchProps,l.styleProps,{autoCapitalize:!0,autoComplete:!0,autoCorrect:!0,autoFocus:!0,defaultValue:!0,disabled:!0,lang:!0,maxLength:!0,onChange:!0,onScroll:!0,placeholder:!0,pointerEvents:!0,readOnly:!0,rows:!0,spellCheck:!0,value:!0,type:!0}),b=e=>(0,u.default)(e,y);function x(e){return e.isComposing||229===e.keyCode}var k=null,E=n.forwardRef((e,t)=>{var l,u,f=e.autoCapitalize,R=void 0===f?'sentences':f,y=e.autoComplete,E=e.autoCompleteType,w=e.autoCorrect,O=void 0===w||w,P=e.blurOnSubmit,M=e.caretHidden,F=e.clearTextOnFocus,_=e.dir,j=e.editable,z=e.enterKeyHint,D=e.inputMode,H=e.keyboardType,K=e.multiline,L=void 0!==K&&K,N=e.numberOfLines,q=e.onBlur,A=e.onChange,B=e.onChangeText,G=e.onContentSizeChange,I=e.onFocus,W=e.onKeyPress,$=e.onLayout,V=e.onMoveShouldSetResponder,J=e.onMoveShouldSetResponderCapture,Q=e.onResponderEnd,U=e.onResponderGrant,X=e.onResponderMove,Y=e.onResponderReject,Z=e.onResponderRelease,ee=e.onResponderStart,te=e.onResponderTerminate,ne=e.onResponderTerminationRequest,re=e.onScrollShouldSetResponder,oe=e.onScrollShouldSetResponderCapture,ae=e.onSelectionChange,le=e.onSelectionChangeShouldSetResponder,ue=e.onSelectionChangeShouldSetResponderCapture,de=e.onStartShouldSetResponder,ie=e.onStartShouldSetResponderCapture,ce=e.onSubmitEditing,se=e.placeholderTextColor,pe=e.readOnly,he=void 0!==pe&&pe,ve=e.returnKeyType,fe=e.rows,Se=e.secureTextEntry,Re=void 0!==Se&&Se,ge=e.selection,Ce=e.selectTextOnFocus,ye=e.showSoftInputOnFocus,me=e.spellCheck;if(null!=D)u=D,l='email'===D?'email':'tel'===D?'tel':'search'===D?'search':'url'===D?'url':'text';else if(null!=H)switch(H){case'email-address':l='email';break;case'number-pad':case'numeric':u='numeric';break;case'decimal-pad':u='decimal';break;case'phone-pad':l='tel';break;case'search':case'web-search':l='search';break;case'url':l='url';break;default:l='text'}Re&&(l='password');var be=n.useRef({height:null,width:null}),xe=n.useRef(null),ke=n.useRef(null),Ee=n.useRef(!1);n.useEffect(()=>{xe.current&&ke.current&&C(xe.current,ke.current),Ee.current=Re},[Re]);var Te=n.useCallback(e=>{if(L&&G&&null!=e){var t=e.scrollHeight,n=e.scrollWidth;t===be.current.height&&n===be.current.width||(be.current.height=t,be.current.width=n,G({nativeEvent:{contentSize:{height:be.current.height,width:be.current.width}}}))}},[L,G]),we=n.useMemo(()=>e=>{null!=e&&(e.clear=function(){null!=e&&(e.value='')},e.isFocused=function(){return null!=e&&S.default.currentlyFocusedField()===e},Te(e))},[Te]);(0,c.default)(()=>{var e=xe.current;null!=e&&null!=ge&&C(e,ge),document.activeElement===e&&(S.default._currentlyFocusedNode=e)},[xe,ge]);var Oe=L?'textarea':'input';(0,d.default)(xe,$),(0,h.default)(xe,{onMoveShouldSetResponder:V,onMoveShouldSetResponderCapture:J,onResponderEnd:Q,onResponderGrant:U,onResponderMove:X,onResponderReject:Y,onResponderRelease:Z,onResponderStart:ee,onResponderTerminate:te,onResponderTerminationRequest:ne,onScrollShouldSetResponder:re,onScrollShouldSetResponderCapture:oe,onSelectionChangeShouldSetResponder:le,onSelectionChangeShouldSetResponderCapture:ue,onStartShouldSetResponder:de,onStartShouldSetResponderCapture:ie});var Pe=(0,v.useLocaleContext)().direction,Me=b(e);Me.autoCapitalize=R,Me.autoComplete=y||E||'on',Me.autoCorrect=O?'on':'off',Me.dir=void 0!==_?_:'auto',Me.enterKeyHint=z||ve,Me.inputMode=u,Me.onBlur=function(e){S.default._currentlyFocusedNode=null,q&&(e.nativeEvent.text=e.target.value,q(e))},Me.onChange=function(e){var t=e.target,n=t.value;e.nativeEvent.text=n,Te(t),A&&A(e),B&&B(n)},Me.onFocus=function(e){var t=e.target;I&&(e.nativeEvent.text=t.value,I(e)),null!=t&&(S.default._currentlyFocusedNode=t,F&&(t.value=''),Ce&&(null!=k&&clearTimeout(k),k=setTimeout(()=>{null!=t&&document.activeElement===t&&t.select()},0)))},Me.onKeyDown=function(e){var t=e.target;e.stopPropagation();var n=null==P?!L:P,o=e.nativeEvent,l=x(o);W&&W(e),'Enter'!==e.key||e.shiftKey||l||e.isDefaultPrevented()||(!P&&L||!ce||(e.preventDefault(),o.text=e.target.value,ce(e)),n&&null!=t&&setTimeout(()=>t.blur(),0))},Me.onSelect=function(e){try{var t=e.target,n={start:t.selectionStart,end:t.selectionEnd};ae&&(e.nativeEvent.selection=n,e.nativeEvent.text=e.target.value,ae(e)),Ee.current===Re&&(ke.current=n)}catch(e){}},Me.readOnly=!0===he||!1===j,Me.rows=L?null!=fe?fe:N:1,Me.spellCheck=null!=me?me:O,Me.style=[{'--placeholderTextColor':se},T.textinput$raw,T.placeholder,e.style,M&&T.caretHidden],Me.type=L?void 0:l,Me.virtualkeyboardpolicy=!1===ye?'manual':'auto';var Fe=(0,p.default)(Me),je=(0,s.default)(xe,Fe,we,t);Me.ref=je;var ze=null!=e.lang?(0,v.getLocaleDirection)(e.lang):null,De=e.dir||ze||Pe;return(0,o.default)(Oe,Me,{writingDirection:De})});E.displayName='TextInput',E.State=S.default;var T=f.default.create({textinput$raw:{MozAppearance:'textfield',WebkitAppearance:'none',backgroundColor:'transparent',border:'0 solid black',borderRadius:0,boxSizing:'border-box',font:'14px System',margin:0,padding:0,resize:'none'},placeholder:{placeholderTextColor:'var(--placeholderTextColor)'},caretHidden:{caretColor:'transparent'}}),w=E},202,[36,141,151,152,153,154,160,162,164,147,44,183]);
 __d(function(g,_r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.validLocation=r,e.createRequest=s,e.decide=function(t,n,r){return t.map(t=>t.id===n&&'pending'===t.status?Object.assign({},t,{status:r}):t)},e.approvedSpots=function(t){return t.filter(t=>'approved'===t.status).map(t=>({id:'request:'+t.id,cityId:t.cityId,name:t.name,description:t.description||'Pico sugerido pela comunidade.',x:0,y:0,location:t.location}))},e.loadRequests=function(){try{if(!globalThis.localStorage)return n;const r=JSON.parse(globalThis.localStorage.getItem(t)??'[]');return Array.isArray(r)?r.slice(0,500).flatMap(t=>{if(!t||'object'!=typeof t)return[];const n=t;if('string'!=typeof n.id||'string'!=typeof n.cityId||'string'!=typeof n.name||'string'!=typeof n.description||!['pending','approved','rejected'].includes(n.status))return[];const r=s(n.id,n.cityId,n.name,n.description,n.location);return r?[Object.assign({},r,{status:n.status})]:[]}):[]}catch{return n}},e.saveRequests=function(r){n=r;try{globalThis.localStorage?.setItem(t,JSON.stringify(r))}catch{}};const t='picos:spot-requests-demo:v1';let n=[];function r(t){return Array.isArray(t)&&2===t.length&&'number'==typeof t[0]&&Math.abs(t[0])<=85&&'number'==typeof t[1]&&Math.abs(t[1])<=180}function s(t,n,s,o,c){const u=s.trim(),l=o.trim();return u.length<3||u.length>80||l.length>400||!r(c)?null:{id:t,cityId:n,name:u,description:l,location:[Number(c[0].toFixed(6)),Number(c[1].toFixed(6))],status:'pending'}}},203,[]);

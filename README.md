@@ -1,3 +1,5 @@
-# Picos · Versão de teste
+# Picos
 
-Prévia pública com dados fictícios. As sugestões, aprovações e curtidas são simulações locais e não são compartilhadas entre dispositivos. Não envie dados pessoais. Os clipes ainda são ilustrativos.
+Os locais e clipes exibidos são ilustrativos. Sugestões, decisões e curtidas ficam no dispositivo e não são compartilhadas. Não envie dados pessoais.
+
+Imagens de satélite: [EOxCloudless 2025](https://cloudless.eox.at/license-non-commercial) (uso não comercial).
